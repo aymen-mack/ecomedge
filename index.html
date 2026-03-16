@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecom Edge — Live Virtual Event</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --bg-card: #111118;
+    --bg-elevated: #1A1A24;
+    --accent: #00E68A;
+    --accent-dim: #00B36B;
+    --accent-glow: rgba(0, 230, 138, 0.15);
+    --accent-glow-strong: rgba(0, 230, 138, 0.25);
+    --white: #F0F0F5;
+    --gray: #8A8A9A;
+    --gray-light: #B0B0BE;
+    --red: #FF4D6A;
+    --red-dim: rgba(255, 77, 106, 0.12);
+    --green-dim: rgba(0, 230, 138, 0.10);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ ALERT BAR ============ */
+  .alert-bar {
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent), var(--accent-dim));
+    color: #0A0A0F;
+    text-align: center;
+    padding: 13px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 24px 60px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero > * { position: relative; z-index: 1; }
+
+  .event-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin-bottom: 36px;
+  }
+
+  .event-badge .dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,230,138,0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(0,230,138,0); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(32px, 5.5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    color: var(--white);
+  }
+
+  .hero h1 .highlight {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .sub-headline {
+    font-size: 17px;
+    color: var(--gray-light);
+    line-height: 1.7;
+    max-width: 640px;
+    margin: 0 auto 44px;
+    font-style: italic;
+  }
+
+  .sub-headline strong {
+    color: var(--white);
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  /* ============ CTA BUTTON ============ */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #0A0A0F;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 18px 44px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 30px rgba(0,230,138,0.2);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(0,230,138,0.35);
+    background: #00FF99;
+  }
+
+  .cta-btn svg { width: 18px; height: 18px; }
+
+  /* ============ SOCIAL PROOF BAR ============ */
+  .proof-bar {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    padding: 32px 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin: 0 auto;
+    max-width: 800px;
+  }
+
+  .proof-item {
+    text-align: center;
+  }
+
+  .proof-item .number {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .proof-item .label {
+    font-size: 13px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  /* ============ COUNTDOWN ============ */
+  .countdown-section {
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--bg-card);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .countdown-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .countdown-unit {
+    background: var(--bg-elevated);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-width: 80px;
+  }
+
+  .countdown-unit .num {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+
+  .countdown-unit .unit-label {
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ============ WHAT / WHEN / WHY ============ */
+  .www-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .www-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .www-grid { grid-template-columns: 1fr; }
+  }
+
+  .www-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 32px 28px;
+  }
+
+  .www-card .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .www-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gray-light);
+  }
+
+  .www-card .event-detail {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--white);
+    line-height: 2;
+  }
+
+  /* ============ TOPICS ============ */
+  .topics-section {
+    background: var(--bg-card);
+    padding: 80px 24px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .topics-section .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 56px;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 700px) {
+    .topics-grid { grid-template-columns: 1fr; }
+  }
+
+  .topic-card {
+    background: var(--bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 36px 30px;
+    position: relative;
+    transition: border-color 0.3s ease;
+  }
+
+  .topic-card:hover {
+    border-color: rgba(0,230,138,0.2);
+  }
+
+  .topic-num {
+    font-family: var(--font-mono);
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(0,230,138,0.12);
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    line-height: 1;
+  }
+
+  .topic-card h3 {
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--white);
+    margin-bottom: 12px;
+    padding-right: 40px;
+  }
+
+  .topic-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray);
+  }
+
+  /* ============ HOST ============ */
+  .host-section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .host-section .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .host-narrative {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .host-narrative::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .host-narrative .greeting {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .host-narrative p {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--gray-light);
+    margin-bottom: 20px;
+  }
+
+  .host-narrative p:last-child { margin-bottom: 0; }
+
+  .host-narrative p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .host-narrative .mechanism-name {
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 17px;
+  }
+
+  .host-narrative .cta-line {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 16px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials-section {
+    background: var(--bg-card);
+    padding: 80px 24px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .testimonials-section .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .testimonial-grid { grid-template-columns: 1fr; }
+  }
+
+  .testimonial-card {
+    background: var(--bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 28px 24px;
+  }
+
+  .testimonial-card .t-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .testimonial-card .t-result {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .testimonial-card .t-placeholder {
+    background: var(--bg-elevated);
+    border: 1px dashed rgba(255,255,255,0.08);
+    border-radius: 8px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  /* ============ UPSIDE / DOWNSIDE ============ */
+  .compare-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .compare-section .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  .compare-col {
+    border-radius: 16px;
+    padding: 32px 28px;
+  }
+
+  .compare-col.downside {
+    background: var(--red-dim);
+    border: 1px solid rgba(255,77,106,0.15);
+  }
+
+  .compare-col.upside {
+    background: var(--green-dim);
+    border: 1px solid rgba(0,230,138,0.15);
+  }
+
+  .compare-col h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compare-col.downside h3 { color: var(--red); }
+  .compare-col.upside h3 { color: var(--accent); }
+
+  .compare-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--gray-light);
+  }
+
+  .compare-item:last-child { margin-bottom: 0; }
+
+  .compare-item .icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .downside .compare-item .icon {
+    background: rgba(255,77,106,0.15);
+    color: var(--red);
+  }
+
+  .upside .compare-item .icon {
+    background: rgba(0,230,138,0.15);
+    color: var(--accent);
+  }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {
+    text-align: center;
+    padding: 80px 24px 100px;
+    background: var(--bg-card);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .final-cta > * { position: relative; z-index: 1; }
+
+  .final-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 800;
+    line-height: 1.25;
+    max-width: 640px;
+    margin: 0 auto 16px;
+  }
+
+  .final-cta .final-sub {
+    font-size: 15px;
+    color: var(--gray);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .footer a {
+    color: var(--gray);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ============ MID-PAGE CTA STRIP ============ */
+  .cta-strip {
+    text-align: center;
+    padding: 48px 24px;
+  }
+
+  /* ============ TRUST DOTS ============ */
+  .trust-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  .trust-dots {
+    display: flex;
+    gap: 3px;
+  }
+
+  .trust-dots span {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .fade-up.d1 { animation-delay: 0.1s; }
+  .fade-up.d2 { animation-delay: 0.2s; }
+  .fade-up.d3 { animation-delay: 0.3s; }
+  .fade-up.d4 { animation-delay: 0.4s; }
+  .fade-up.d5 { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- ALERT BAR -->
+<div class="alert-bar">
+  If You're Seeing This In April, You Could Have A Fully Profitable Marketplace Ecosystem Paying You €2K–€5K/Month By June
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="event-badge fade-up">
+    <span class="dot"></span>
+    LIVE Virtual Event &nbsp;|&nbsp; April [Date], [Time] GMT
+  </div>
+
+  <h1 class="fade-up d1">
+    Learn How Everyday People Are Using Free Marketplaces To Build A <span class="highlight">€2K–€5K/Month</span> Ecom Ecosystem
+  </h1>
+
+  <p class="sub-headline fade-up d2">
+    <strong>Even if</strong> you've never sold anything online, you're stuck in a 9-to-5 you hate, and every Shopify store you've tried has flopped
+  </p>
+
+  <a href="#register" class="cta-btn fade-up d3">
+    Secure Your Free Ticket
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+</section>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item fade-up d2">
+    <span class="number">6 Figures+</span>
+    <span class="label">Generated Online</span>
+  </div>
+  <div class="proof-item fade-up d3">
+    <span class="number">20+</span>
+    <span class="label">Paying Members</span>
+  </div>
+  <div class="proof-item fade-up d4">
+    <span class="number">100%</span>
+    <span class="label">Member Success Rate</span>
+  </div>
+  <div class="proof-item fade-up d5">
+    <span class="number">80%</span>
+    <span class="label">Irish Community</span>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+  <div class="countdown-label">Ecom Edge Goes Live In</div>
+  <div class="countdown-timer">
+    <div class="countdown-unit"><span class="num" id="cd-days">--</span><span class="unit-label">Days</span></div>
+    <div class="countdown-unit"><span class="num" id="cd-hours">--</span><span class="unit-label">Hours</span></div>
+    <div class="countdown-unit"><span class="num" id="cd-mins">--</span><span class="unit-label">Minutes</span></div>
+    <div class="countdown-unit"><span class="num" id="cd-secs">--</span><span class="unit-label">Seconds</span></div>
+  </div>
+</section>
+
+<!-- WHAT / WHEN / WHY -->
+<section class="www-section">
+  <div class="www-grid">
+    <div class="www-card">
+      <span class="tag">The What</span>
+      <p>Learn the exact <strong style="color:var(--white)">Free Marketplace Ecosystem</strong> that Dan and 20+ Ecom Edge members use to generate €2K–€5K+/month selling on eBay, Etsy, and Facebook Marketplace — without building a website, running paid ads, or investing thousands upfront.</p>
+    </div>
+    <div class="www-card">
+      <span class="tag">The When</span>
+      <div class="event-detail">
+        📅&nbsp; [Day], April [Date]<br>
+        ⏰&nbsp; [Time] GMT<br>
+        📍&nbsp; Location: Zoom
+      </div>
+    </div>
+    <div class="www-card">
+      <span class="tag">The Why</span>
+      <p>So you can stop blowing money on Shopify stores that get zero sales, stop wasting months watching YouTube tutorials that lead nowhere, and finally have a system that pays you every single week while you travel or plan your exit from the 9-to-5.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics-section">
+  <div class="section-header">
+    <div class="section-eyebrow">What's Inside</div>
+    <h2 class="section-title">Everything You Will Learn Inside The Ecom Edge Live Event</h2>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <span class="topic-num">01</span>
+      <h3>Why Shopify, Paid Ads, And "Traditional" Dropshipping Have Failed 95% Of Beginners</h3>
+      <p>The old playbook demands thousands in start-up capital and months of testing before you see a single euro. We'll break down exactly why it keeps failing people — and what to do instead. <em style="color:var(--accent)">(It's not lack of effort.)</em></p>
+    </div>
+
+    <div class="topic-card">
+      <span class="topic-num">02</span>
+      <h3>How Regular People Are Using The Free Marketplace Ecosystem To Make €2K–€5K/Month From Their Laptop</h3>
+      <p>Discover the exact ecosystem of eBay, Etsy, and Facebook Marketplace stores that Ecom Edge members use. Platforms you already know — we just flip the script and become the seller. No website. No ad spend. No inventory.</p>
+    </div>
+
+    <div class="topic-card">
+      <span class="topic-num">03</span>
+      <h3>How To List, Optimise, And Automate Your Stores So They Pay You While You Sleep (Or Travel)</h3>
+      <p>The listing strategy, title optimisation, niche selection, and automation systems that let Dan run his entire operation from villas in Bali — from finding a supplier on AliExpress to scaling 300+ products across multiple stores.</p>
+    </div>
+
+    <div class="topic-card">
+      <span class="topic-num">04</span>
+      <h3>My Exact Blueprint To Get You From Zero To Your First €2K/Month In The Next 60 Days</h3>
+      <p>Dan will hand you the step-by-step roadmap every Ecom Edge member gets on day one — the same plan that has produced a 100% success rate. You'll leave knowing exactly what to list, where, how to price it, and how to scale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<div class="cta-strip">
+  <a href="#register" class="cta-btn">
+    Secure Your Free Ticket
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+</div>
+
+<!-- HOST -->
+<section class="host-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Your Host</div>
+    <h2 class="section-title">Meet Dan — Founder of Ecom Edge</h2>
+  </div>
+
+  <div class="host-narrative">
+    <div class="greeting">Dear aspiring online entrepreneur,</div>
+
+    <p>If you're sick of guessing, procrastinating, and watching other people live the life you want while you sit in an office counting down to Friday — this event is for you.</p>
+
+    <p>If you don't know who I am, my name is <strong>Dan</strong>. I'm the founder of Ecom Edge and I've done <strong>multiple six figures</strong> selling online across eBay, Etsy, and Facebook Marketplace — all while travelling full-time across Asia for the past 12 months.</p>
+
+    <p>But here's the thing. I wasn't always here. I started out working construction in Ireland from the age of 17. Went to college, studied engineering, hated every minute of it, and kept trying to find another way. I tried dropshipping three or four times. I paid someone to build me a Shopify site. I tried running ads. I tried trading. <strong>None of it worked.</strong> I never even got a single sale.</p>
+
+    <p>Then I moved to Australia, landed a FIFO engineering gig doing 84 hours a week, and realised I was going to lose my mind sitting in an office. So I tried again. This time, I found the right mentor, invested properly, and everything changed.</p>
+
+    <p>My first sale? A dog statue to an elderly woman who loved it. That one sale showed me this was real. Within months I was replacing my FIFO wage. I booked a one-way flight to Bali and never looked back.</p>
+
+    <p>The method that changed everything was simple: stop trying to build Shopify stores and run ads. Instead, use the free platforms that already have millions of buyers — eBay, Etsy, Facebook Marketplace — and build an ecosystem of stores that pays you every single week. I call it the <span class="mechanism-name">Free Marketplace Ecosystem</span>.</p>
+
+    <p>Since launching Ecom Edge, I've helped <strong>20+ members</strong> start making money online. Every single person who has followed the system has made money — <strong>100% success rate</strong>. Members like Scott, who came in skeptical and quiet, has now generated over €5K and is on track to leave his job this year.</p>
+
+    <p class="cta-line">On [date], I'm pulling back the curtains on the exact system, the exact niches, and the exact steps I'd take to go from zero to €2K–€5K/month using nothing but free platforms and a laptop. Register below and secure your spot.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header">
+    <div class="trust-line">
+      <div class="trust-dots"><span></span><span></span><span></span><span></span><span></span></div>
+      Trusted By 20+ Ecom Edge Members
+    </div>
+    <h2 class="section-title">Real People. Real Results.</h2>
+    <p style="color:var(--gray);font-size:15px;margin-top:12px;">Regular people with jobs and zero experience are already building their ecosystem</p>
+  </div>
+
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="t-name">Scott</div>
+      <div class="t-result">From 0 → €5K+ revenue</div>
+      <div class="t-placeholder">[Screenshot / Testimonial]</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-name">[Member Name]</div>
+      <div class="t-result">From 0 → €X/month</div>
+      <div class="t-placeholder">[Screenshot / Testimonial]</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-name">[Member Name]</div>
+      <div class="t-result">From 0 → €X/month</div>
+      <div class="t-placeholder">[Screenshot / Testimonial]</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-name">[Member Name]</div>
+      <div class="t-result">From 0 → €X/month</div>
+      <div class="t-placeholder">[Screenshot / Testimonial]</div>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<div class="cta-strip" style="background:var(--bg);">
+  <a href="#register" class="cta-btn">
+    Secure Your Free Ticket
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+</div>
+
+<!-- UPSIDE vs DOWNSIDE -->
+<section class="compare-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Your Two Paths</div>
+    <h2 class="section-title">What Happens Next Is Up To You</h2>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-col downside">
+      <h3>🔴&nbsp; What Happens If You Do Nothing</h3>
+
+      <div class="compare-item">
+        <div class="icon">✕</div>
+        <div>You'll keep wasting money on Shopify stores, Facebook ads, and courses that promise the world but deliver nothing — burning through savings with zero sales to show for it.</div>
+      </div>
+
+      <div class="compare-item">
+        <div class="icon">✕</div>
+        <div>You'll stay stuck trading 40–84 hours a week for a paycheck, watching your twenties and thirties disappear inside an office while everyone else seems to be travelling.</div>
+      </div>
+
+      <div class="compare-item">
+        <div class="icon">✕</div>
+        <div>You'll keep watching YouTube videos and "researching" how to make money online without ever actually starting — another year of procrastination with nothing to show for it.</div>
+      </div>
+
+      <div class="compare-item">
+        <div class="icon">✕</div>
+        <div>You'll continue going on one or two holidays a year, counting down the days until your next break, knowing deep down there has to be a better way.</div>
+      </div>
+    </div>
+
+    <div class="compare-col upside">
+      <h3>✅&nbsp; What Happens If You Make The Switch</h3>
+
+      <div class="compare-item">
+        <div class="icon">✓</div>
+        <div>You'll learn how to build a Free Marketplace Ecosystem across eBay, Etsy, and Facebook that generates €2K–€5K/month — without spending a cent on ads or building a website.</div>
+      </div>
+
+      <div class="compare-item">
+        <div class="icon">✓</div>
+        <div>You'll walk away with the exact niches, suppliers, and listing strategies that have produced a 100% success rate inside the Ecom Edge community.</div>
+      </div>
+
+      <div class="compare-item">
+        <div class="icon">✓</div>
+        <div>You'll learn how to automate your stores so they pay you weekly while you travel, spend time with family, or work on scaling to six figures.</div>
+      </div>
+
+      <div class="compare-item">
+        <div class="icon">✓</div>
+        <div>You'll get a clear, step-by-step blueprint to go from zero to your first profitable month — the same plan every Ecom Edge member follows on day one.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="register">
+  <h2>Join The Most In-Depth Free Training For Marketplace Sellers In 2026, And Fast-Track Your Path To <span style="color:var(--accent)">€2K–€5K/Month</span></h2>
+  <p class="final-sub">Whether you haven't launched your first store yet, or you've been trying for months with nothing to show for it — by the end of this event, you'll have the exact system that's producing weekly income for people who started exactly where you are right now.</p>
+  <a href="#register" class="cta-btn">
+    Secure Your Free Ticket
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+</section>
+
+<!-- COUNTDOWN (repeated) -->
+<section class="countdown-section">
+  <div class="countdown-label">Ecom Edge Goes Live In</div>
+  <div class="countdown-timer">
+    <div class="countdown-unit"><span class="num cd-days-2">--</span><span class="unit-label">Days</span></div>
+    <div class="countdown-unit"><span class="num cd-hours-2">--</span><span class="unit-label">Hours</span></div>
+    <div class="countdown-unit"><span class="num cd-mins-2">--</span><span class="unit-label">Minutes</span></div>
+    <div class="countdown-unit"><span class="num cd-secs-2">--</span><span class="unit-label">Seconds</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div style="margin-bottom:8px;font-weight:600;color:var(--gray-light);">ECOM EDGE</div>
+  <div>Disclaimers &nbsp;|&nbsp; <a href="#">Terms & Conditions</a> &nbsp;|&nbsp; <a href="#">Privacy Policy</a></div>
+</footer>
+
+<script>
+  // Countdown - set your event date here
+  const eventDate = new Date('2026-04-12T12:00:00Z');
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = eventDate - now;
+    if (diff <= 0) return;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+
+    const pad = n => String(n).padStart(2, '0');
+
+    document.getElementById('cd-days').textContent = pad(days);
+    document.getElementById('cd-hours').textContent = pad(hours);
+    document.getElementById('cd-mins').textContent = pad(mins);
+    document.getElementById('cd-secs').textContent = pad(secs);
+
+    document.querySelector('.cd-days-2').textContent = pad(days);
+    document.querySelector('.cd-hours-2').textContent = pad(hours);
+    document.querySelector('.cd-mins-2').textContent = pad(mins);
+    document.querySelector('.cd-secs-2').textContent = pad(secs);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Scroll-triggered fade-in for elements below fold
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.topic-card, .www-card, .compare-col, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
